@@ -1,0 +1,50 @@
+<div class="page-wrapper py-5">
+  <h1 class="text-center mb-5 display-5 text-dark fw-bold">Gestion des Interventions Techniques</h1>
+
+  <div class="container">
+
+    <div *ngIf="loading" class="text-center my-5">
+      <div class="spinner-border text-dark" role="status"></div>
+      <p class="mt-3 text-muted">Chargement des interventions...</p>
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-danger text-center shadow-sm">{{ errorMessage }}</div>
+
+    <div *ngIf="!loading && interventions.length > 0" class="list-group">
+      <div *ngFor="let intervention of interventions" 
+           class="list-group-item mb-3 shadow-sm rounded border-0 card-intervention d-flex justify-content-between align-items-start">
+        <div class="ms-2 me-auto">
+          <div class="fw-bold text-dark">
+            👤 {{  intervention.panne?.utilisateur?.email || 'Client inconnu' }}
+          </div>
+          <p class="mb-1 text-secondary">📅 Date planifiée : {{ intervention.datePlanifiee | date:'short' }}</p>
+          <p class="mb-0 text-secondary">⚙️ Panne : {{ intervention.panne?.description }}</p>
+        </div>
+        <div class="d-flex gap-2 mt-5"> 
+  <button class="btn btn-black btn-sm" (click)="cloturer(intervention)">
+    <i class="bi bi-check-circle"></i> Clôturer
+  </button>
+  <button class="btn btn-black btn-sm" (click)="annuler(intervention)">
+    <i class="bi bi-x-circle"></i> Annuler
+  </button>
+</div>
+
+      </div>
+    </div>
+
+    <div *ngIf="!loading && interventions.length === 0" class="alert alert-warning text-center mt-4 shadow-sm">
+       Aucune intervention en cours.
+    </div>
+
+  </div>
+</div>
+
+<!-- Toast notification -->
+<div *ngIf="toastMessage" class="toast-notification" [ngClass]="{
+  'success': toastType === 'success',
+  'error': toastType === 'error',
+  'info': toastType === 'info',
+  'warning': toastType === 'warning'
+}">
+  {{ toastMessage }}
+</div>

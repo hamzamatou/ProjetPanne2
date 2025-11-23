@@ -1,0 +1,105 @@
+.page-wrapper {
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Timeline */
+.timeline {
+    position: relative;
+    margin: 2rem 0;
+    padding-left: 2rem;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 20px;
+    width: 4px;
+    height: 100%;
+    background: #343a40;
+    border-radius: 2px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.timeline-icon {
+    position: absolute;
+    left: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+}
+
+.timeline-content {
+    margin-left: 60px;
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    transition: transform 0.2s;
+}
+
+.timeline-content:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Badges */
+.badge.bg-success { background-color: #28a745; }
+.badge.bg-warning { background-color: #ffc107; color: #212529; }
+.badge.bg-danger  { background-color: #dc3545; }
+.badge.bg-info    { background-color: #17a2b8; color: #212529; }
+
+/* Boutons noirs */
+.btn-black {
+    background-color: #343a40;
+    color: #fff;
+    border: none;
+    transition: background-color 0.2s;
+}
+
+.btn-black:hover {
+    background-color: #212529;
+    color: #fff;
+}
+
+.btn-black i {
+    margin-right: 5px;
+}
+
+/* Toast notification bas droite */
+.toast-notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 1050;
+    animation: fadein 0.3s, fadeout 0.3s 2.7s;
+}
+
+.toast-notification.success { background-color: #28a745; }
+.toast-notification.error   { background-color: #dc3545; }
+.toast-notification.info    { background-color: #17a2b8; }
+.toast-notification.warning { background-color: #ffc107; color: #212529; }
+
+@keyframes fadein {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeout {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(20px); }
+}

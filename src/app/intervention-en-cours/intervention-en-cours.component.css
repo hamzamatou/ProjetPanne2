@@ -1,0 +1,51 @@
+.page-wrapper {
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Boutons noirs */
+.btn-black {
+    background-color: #343a40;
+    color: #fff;
+    border: none;
+    transition: background-color 0.2s;
+}
+
+.btn-black:hover {
+    background-color: #212529;
+    color: #fff;
+}
+
+.btn-black i {
+    margin-right: 5px;
+}
+
+/* Toast notification bas droite */
+.toast-notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 1050;
+    animation: fadein 0.3s, fadeout 0.3s 2.7s;
+}
+
+.toast-notification.success { background-color: #28a745; }
+.toast-notification.error   { background-color: #dc3545; }
+.toast-notification.info    { background-color: #17a2b8; }
+.toast-notification.warning { background-color: #ffc107; color: #212529; }
+
+@keyframes fadein {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeout {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(20px); }
+}

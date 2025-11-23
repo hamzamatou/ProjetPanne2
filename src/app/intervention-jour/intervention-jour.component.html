@@ -1,0 +1,68 @@
+<div class="page-wrapper py-5">
+  <h1 class="text-center mb-4 display-5 text-dark fw-bold">
+    <i class="bi bi-calendar3"></i> Planning du Jour
+  </h1>
+
+  <div class="container">
+  <div class="container mb-4 text-center">
+  <label for="dateSelection" class="fw-bold me-2">📅 Choisir une date :</label>
+  <input type="date" id="dateSelection" [value]="selectedDateString" (change)="onDateChange($event)" class="form-control d-inline-block w-auto">
+</div>
+
+    <div *ngIf="loading" class="text-center my-4">
+      <div class="spinner-border text-dark"></div>
+      <p class="mt-2 text-muted">Chargement du planning du jour...</p>
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-danger text-center shadow-sm">
+      {{ errorMessage }}
+    </div>
+
+    <div class="timeline" *ngIf="!loading && interventions.length > 0">
+      <div class="timeline-item" *ngFor="let intervention of interventions">
+        <div class="timeline-icon bg-dark text-white">
+          <i class="bi bi-tools"></i>
+        </div>
+
+        <div class="timeline-content shadow-sm p-3 rounded bg-white">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="fw-bold text-dark mb-0">
+              👤 {{ intervention.panne?.utilisateur?.email || 'Client inconnu' }}
+            </h5>
+            <span class="badge" [ngClass]="getBadgeClass(intervention.statut)">
+              {{ intervention.statut || 'PLANIFIÉE' }}
+            </span>
+          </div>
+
+          <p class="mb-1"><strong>📅 Date planifiée :</strong> {{ intervention.datePlanifiee | date:'short' }}</p>
+          <p class="mb-1"><strong>⚙️ Panne :</strong> {{ intervention.panne?.description }}</p>
+          <p class="mb-2"><strong>📍 Adresse :</strong> {{ intervention.panne?.utilisateur?.adresse || 'Adresse non spécifiée' }}</p>
+
+          <div class="text-end mt-3">
+            <button class="btn btn-black btn-sm me-2" (click)="clientPresent(intervention)">
+              <i class="bi bi-check-circle"></i> Traité
+            </button>
+            <button class="btn btn-black btn-sm" (click)="clientAbsent(intervention)">
+              <i class="bi bi-x-circle"></i> Absent
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="!loading && interventions.length === 0" class="alert alert-warning text-center shadow-sm mt-4">
+      🚫 Aucun rendez-vous prévu pour aujourd'hui.
+    </div>
+
+  </div>
+</div>
+
+<!-- Toast notification -->
+<div *ngIf="toastMessage" class="toast-notification" [ngClass]="{
+  'success': toastType === 'success',
+  'error': toastType === 'error',
+  'info': toastType === 'info',
+  'warning': toastType === 'warning'
+}">
+  {{ toastMessage }}
+</div>

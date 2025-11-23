@@ -1,0 +1,103 @@
+/* Page wrapper */
+.page-wrapper {
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Loader */
+.loading {
+    margin-top: 50px;
+}
+
+/* Tableau */
+.table-responsive {
+    overflow-x: auto;
+}
+
+.interventions-table {
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #dee2e6;
+}
+
+.interventions-table th, 
+.interventions-table td {
+    vertical-align: middle !important;
+    padding: 12px 15px;
+    font-size: 0.95rem;
+}
+
+.interventions-table thead {
+    background-color: #212529; /* noir */
+    color: #fff;
+}
+
+.interventions-table tbody tr:hover {
+    background-color: #f1f3f5;
+    transition: background 0.25s;
+}
+
+.interventions-table tbody tr td span.badge {
+    font-size: 0.85rem;
+    padding: 0.35em 0.65em;
+}
+
+/* Popup */
+.popup-overlay {
+    position: fixed;
+    top:0; left:0; right:0; bottom:0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.popup {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    width: 400px;
+    max-width: 90%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.popup-actions button {
+    min-width: 90px;
+}
+
+/* Boutons */
+.btn-black {
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    transition: all 0.2s;
+}
+.btn-black:hover {
+    background-color: #333333;
+}
+
+.btn-white {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #000000;
+}
+.btn-white:hover {
+    background-color: #f0f0f0;
+}
+
+.btn-gray {
+    background-color: #6c757d;
+    color: #ffffff;
+    border: none;
+}
+.btn-gray:hover {
+    background-color: #5a6268;
+}
+
+/* Badges */
+.badge.bg-black { background-color: #000000; color: #fff; }
+.badge.bg-gray  { background-color: #6c757d; color: #fff; }
+.badge.bg-white { background-color: #ffffff; color: #000; border: 1px solid #000; }

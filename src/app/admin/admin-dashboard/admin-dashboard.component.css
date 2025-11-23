@@ -1,0 +1,133 @@
+/* ----------- Dashboard général ----------- */
+.dashboard-wrapper {
+  background-color: #f5f7fa;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+}
+
+.dashboard-container {
+  flex-grow: 1;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+/* ----------- Cartes Statistiques ----------- */
+.stats-cards {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.stats-cards .card {
+  flex: 1 1 200px;
+  text-align: center;
+  padding: 1.5rem 1rem;
+  border-radius: 12px;
+  background-color: #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stats-cards .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.stats-cards .card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #555;
+}
+
+.stats-cards .card-text {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #333;
+  margin-top: 0.5rem;
+}
+
+/* ----------- Graphiques ----------- */
+.charts-wrapper {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.chart-container {
+  flex: 1 1 400px;
+  padding: 20px;
+  border-radius: 12px;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.chart-container:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.chart-container h5 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+/* Canvas Charts */
+canvas {
+  display: block;
+  width: 80% !important;
+  height: 80%!important; /* hauteur augmentée */
+}
+
+/* Pie chart spécifique pour texte plus lisible */
+.chart-container canvas {
+  image-rendering: auto; /* net pour les écrans HD */
+}
+
+/* ----------- Sidebar ----------- */
+app-sidebar {
+  background-color: #2f3e46;
+  color: #fff;
+  min-width: 250px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+}
+
+/* Liens du sidebar */
+app-sidebar a {
+  display: block;
+  padding: 0.75rem 1rem;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+app-sidebar a:hover {
+  background-color: #354f52;
+  color: #f5f7fa;
+}
+
+/* ----------- Responsive ----------- */
+@media (max-width: 1200px) {
+  .charts-wrapper {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 768px) {
+  .stats-cards .card-text {
+    font-size: 2.5rem;
+  }
+  
+  .dashboard-container {
+    padding: 1rem;
+  }
+  
+  .chart-container {
+    flex: 1 1 100%;
+  }
+}

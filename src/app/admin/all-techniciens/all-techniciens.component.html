@@ -1,0 +1,41 @@
+<app-sidebar></app-sidebar>
+
+<div class="admin-container container mt-4">
+
+  <h2 class="text-center mb-4">Tous les techniciens</h2>
+
+  <div *ngIf="message" class="alert alert-warning text-center">{{ message }}</div>
+
+  <div *ngIf="techniciens.length === 0">
+    <p class="text-center text-muted">Aucun technicien trouvé.</p>
+  </div>
+
+  <div *ngIf="techniciens.length > 0" class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead class="table-dark text-white">
+        <tr>
+          <th>Nom</th>
+          <th>Email</th>
+          <th>Téléphone</th>
+          <th>Adresse</th>
+          <th>Compétence</th>
+          <th class="text-center">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let tech of techniciens">
+          <td>{{ tech.nom }} {{ tech.prenom }}</td>
+          <td>{{ tech.email }}</td>
+          <td>{{ tech.numeroTel }}</td>
+          <td>{{ tech.adresse }}</td>
+          <td>{{ tech.competence }}</td>
+          <td class="text-center">
+            <button class="btn-admin btn-sm me-2">Modifier</button>
+            <button class="btn-admin btn-sm">Supprimer</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

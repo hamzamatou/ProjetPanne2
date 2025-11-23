@@ -1,0 +1,81 @@
+
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: #121212; /* fond noir général */
+  color: #1f1e1e; /* texte en blanc */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+li 
+{
+    color: rgb(253, 253, 253);
+}
+.sidebar {
+  width: 250px;
+  background-color: #1e1e1e; /* noir légèrement plus clair pour la sidebar */
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header de la sidebar */
+.sidebar-header h3 {
+  color: #ffffff;
+  margin-bottom: 30px;
+  font-size: 20px;
+}
+
+
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-menu li {
+  padding: 12px 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 5px;
+  transition: background 0.3s;
+}
+
+.sidebar-menu li:hover,
+.sidebar-menu li.active {
+  background-color: #333333; 
+}
+
+
+.main-content {
+  flex: 1;
+  padding: 20px;
+  background-color: #121212; 
+}
+.btn-retour {
+  background-color: #333333;
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  margin-bottom: 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.3s;
+}
+
+.btn-retour:hover {
+  background-color: #555555;
+}
+.sidebar-menu li.logout {
+  margin-top: 20px;
+  cursor: pointer;
+  color: #efe9e9; 
+}
+
+.sidebar-menu li.logout:hover {
+  background-color: rgba(255, 77, 79, 0.2);
+}

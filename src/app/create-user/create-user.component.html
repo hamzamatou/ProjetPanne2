@@ -1,0 +1,46 @@
+<div class="login-container">
+  <div class="login-box">
+
+    <div class="login-logo">
+      <i class="bi bi-person-plus-fill"></i>
+    </div>
+    <h2>Créer un compte utilisateur</h2>
+    <div *ngIf="message" class="message-box" [ngClass]="messageType">
+      {{ message }}
+    </div>
+    <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+      <div class="form-group input-icon">
+        <i class="bi bi-person"></i>
+        <input type="text" formControlName="nom" placeholder="Nom" required>
+      </div>
+      <div class="form-group input-icon">
+        <i class="bi bi-person"></i>
+        <input type="text" formControlName="prenom" placeholder="Prénom" required>
+      </div>
+
+      <div class="form-group input-icon">
+        <i class="bi bi-geo-alt"></i>
+        <input type="text" formControlName="adresse" placeholder="Adresse" required>
+      </div>
+
+      <div class="form-group input-icon">
+        <i class="bi bi-envelope"></i>
+        <input type="email" formControlName="email" placeholder="Email" required>
+      </div>
+
+      <div class="form-group input-icon">
+        <i class="bi bi-telephone"></i>
+        <input type="text" formControlName="numeroTel" placeholder="Numéro de téléphone" required>
+      </div>
+
+      <div class="form-group input-icon">
+        <i class="bi bi-lock"></i>
+        <input type="password" formControlName="motDePasse" placeholder="Mot de passe" required>
+      </div>
+
+      <button type="submit" [disabled]="userForm.invalid" class="btn-login">
+        <i class="bi bi-check-circle"></i> Créer
+      </button>
+    </form>
+  </div>
+</div>

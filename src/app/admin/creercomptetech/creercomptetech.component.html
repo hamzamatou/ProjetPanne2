@@ -1,0 +1,50 @@
+<div class="create-tech-container">
+  <h2><i class="bi bi-person-gear"></i> Créer le compte du technicien</h2>
+
+  <form [formGroup]="technicienForm" (ngSubmit)="onSubmit()" class="tech-form">
+    
+    <div class="form-row">
+      <label>Nom</label>
+      <input type="text" placeholder="Entrez le nom" formControlName="nom" required />
+    </div>
+
+    <div class="form-row">
+      <label>Prénom</label>
+      <input type="text" placeholder="Entrez le prénom" formControlName="prenom" required />
+    </div>
+
+    <div class="form-row">
+      <label>Adresse</label>
+      <input type="text" placeholder="Entrez l'adresse" formControlName="adresse" required />
+    </div>
+
+    <div class="form-row">
+      <label>Email</label>
+      <input type="email" placeholder="Entrez l'email" formControlName="email" required />
+    </div>
+
+    <div class="form-row">
+      <label>Téléphone</label>
+      <input type="text" placeholder="Entrez le numéro" formControlName="numeroTel" required />
+    </div>
+
+    <div class="form-row">
+      <label>Compétence</label>
+      <input type="text" placeholder="Ex: ios, linux..." formControlName="competence" required />
+    </div>
+
+    <div class="form-row">
+      <label>Mot de passe</label>
+      <input type="password" placeholder="Entrez un mot de passe" formControlName="motDePasse" required />
+    </div>
+
+    <div class="form-row" style="justify-content: center; margin-top: 20px;">
+      <button type="submit" class="btn-submit">
+        <i class="bi bi-save"></i> Créer le compte
+      </button>
+    </div>
+
+  </form>
+
+  <div class="message" *ngIf="message">{{ message }}</div>
+</div>

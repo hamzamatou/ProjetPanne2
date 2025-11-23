@@ -1,0 +1,41 @@
+<div class="dashboard-container">
+
+  <nav class="sidebar">
+    <div class="sidebar-header">
+      <h3 class="text-white">
+        <i class="bi bi-tools"></i> PanTech
+      </h3>
+    </div>
+    <ul class="sidebar-menu">
+      <li (click)="activeTab='jour'" [class.active]="activeTab==='jour'">
+        <i class="bi bi-calendar-day"></i> Interventions du Jour
+      </li>
+      <li (click)="activeTab='attente'" [class.active]="activeTab==='attente'">
+        <i class="bi bi-hourglass-split"></i> Interventions en Attente
+      </li>
+      <li (click)="activeTab='cours'" [class.active]="activeTab==='cours'">
+        <i class="bi bi-play-circle"></i> Interventions en Cours
+      </li>
+      <!-- Bouton Déconnexion -->
+      <li (click)="logout()" class="logout">
+        <i class="bi bi-box-arrow-right"></i> Déconnexion
+      </li>
+    </ul>
+  </nav>
+
+  <main class="main-content">
+    <button class="btn-retour" (click)="goBack()">
+      <i class="bi bi-arrow-left"></i> Retour
+    </button>
+    <div *ngIf="activeTab==='jour'">
+      <app-intervention-jour></app-intervention-jour>
+    </div>
+    <div *ngIf="activeTab==='attente'">
+      <app-intervention-attente></app-intervention-attente>
+    </div>
+    <div *ngIf="activeTab==='cours'">
+      <app-intervention-en-cours></app-intervention-en-cours>
+    </div>
+  </main>
+
+</div>

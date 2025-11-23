@@ -1,0 +1,55 @@
+<div class="page-wrapper">
+
+  <!-- HEADER -->
+  <header class="header">
+
+    <!-- Bouton retour -->
+    <button class="nav-btn" (click)="retour()">
+      ⬅ Retour
+    </button>
+
+    <!-- Logo -->
+    <div class="logo"> <i class="bi bi-tools logo-icon"></i>PanTech</div>
+
+    <!-- Bouton déconnexion -->
+    <button class="nav-btn" (click)="logout()">
+      🔓 Déconnexion
+    </button>
+
+  </header>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="main-content">
+    <h2>Techniciens disponibles</h2>
+
+    <!-- Barre de recherche -->
+<div class="search-wrapper">
+      <span class="search-icon">🔍</span>
+      <input 
+        type="text" 
+        placeholder="Rechercher par adresse..." 
+        [(ngModel)]="searchAddress" 
+        class="search-input">
+    </div>
+
+    <!-- Liste des techniciens filtrée -->
+    <div *ngFor="let tech of techniciens | filterByAddress:searchAddress" class="technicien-card">
+      <h3>{{ tech.nom }} {{ tech.prenom }}</h3>
+
+      <p><strong>Email :</strong> {{ tech.email }}</p>
+      <p><strong>Téléphone :</strong> {{ tech.numeroTel }}</p>
+      <p><strong>Adresse :</strong> {{ tech.adresse }}</p>
+
+      <p><strong>Compétence :</strong> <span class="badge">{{ tech.competence }}</span></p>
+
+      <button 
+        class="rdv-btn"
+        *ngIf="tech.id" 
+        (click)="prendreRendezVous(tech.id)">
+        📅 Prendre rendez-vous
+      </button>
+    </div>
+
+  </main>
+
+</div>

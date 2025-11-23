@@ -1,0 +1,65 @@
+<div class="app-container" *ngIf="!showListeTech">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <i class="bi bi-tools logo-icon"></i>
+      <span class="logo-text">PanTech</span>
+    </div>
+
+    <div class="header-buttons d-flex gap-2">
+      <ng-container *ngIf="!isAuthenticated">
+        <button class="login-btn" [routerLink]="['/create-user']">S'inscrire</button>
+        <button class="login-btn" [routerLink]="['/login']">Se connecter</button>
+      </ng-container>
+
+      <ng-container *ngIf="isAuthenticated">
+        <div class="welcome-container">
+          <i class="bi bi-person-circle profile-icon"></i>
+          <span class="welcome-text">Bonjour, {{ userName }} !</span>
+        </div>
+        <button class="logout-btn" (click)="logout()">Déconnexion</button>
+      </ng-container>
+    </div>
+  </header>
+
+  <!-- TITRE PRINCIPAL SANS BLOC -->
+  <h2 class="main-title">
+    <i class="bi bi-lightning-charge-fill main-title-icon"></i>
+    PanTech à votre service
+  </h2>
+
+  <!-- CHAT -->
+  <div class="chat-container">
+    <div *ngFor="let m of messages" class="message" [ngClass]="m.role">
+      <p>{{ m.content }}</p>
+      <button
+        *ngIf="m.content.includes('Consultez un technicien') && idPanneCreee"
+        class="consult-btn"
+        (click)="consulterTechnicien()"
+      >
+        Consulter
+      </button>
+    </div>
+  </div>
+
+  <!-- INPUT COLLE EN BAS -->
+  <div class="chat-input">
+    <input
+      type="text"
+      placeholder="Décrivez votre panne..."
+      [(ngModel)]="description"
+      (keyup.enter)="analyser()"
+    />
+    <div class="chat-footer">
+      <button (click)="analyser()">Envoyer</button>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- Liste des techniciens -->
+<div *ngIf="showListeTech">
+  <app-liste-techniciens [panneId]="idPanneCreee!"></app-liste-techniciens>
+</div>

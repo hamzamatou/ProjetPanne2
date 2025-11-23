@@ -1,0 +1,61 @@
+<div class="login-container">
+
+  <div class="login-box">
+
+    <!-- Icône principale -->
+    <div class="login-logo">
+      <i class="bi bi-tools"></i>
+    </div>
+
+    <h2><i class="bi bi-person-circle"></i> Connexion</h2>
+
+    <p class="tagline">Merci de faire confiance à <strong>PanTech</strong>.</p>
+
+    <form (ngSubmit)="onLogin()">
+
+      <!-- Email -->
+      <div class="form-group input-icon">
+        <i class="bi bi-envelope"></i>
+        <input 
+          type="email" 
+          placeholder="Entrez votre email" 
+          required
+          [(ngModel)]="email"
+          name="email"
+        >
+      </div>
+
+      <!-- Password -->
+      <div class="form-group input-icon">
+        <i class="bi bi-lock"></i>
+        <input 
+          type="password" 
+          placeholder="Entrez votre mot de passe" 
+          required
+          [(ngModel)]="password"
+          name="password"
+        >
+      </div>
+
+      <button type="submit" class="btn-login">
+        <i class="bi bi-box-arrow-in-right"></i> Se connecter
+      </button>
+    </form>
+
+    <p class="register-link">
+      Pas encore inscrit ?
+    </p>
+
+    <div class="register-buttons">
+      <button class="btn-register" [routerLink]="['/create-user']">
+        S’inscrire comme utilisateur
+      </button>
+
+      <button class="btn-register" [routerLink]="['/demande-rejoindre']">
+        demande rejoindre technicien
+      </button>
+    </div>
+
+  </div>
+
+</div>

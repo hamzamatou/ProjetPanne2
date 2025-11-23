@@ -1,0 +1,51 @@
+<div class="chat-container card shadow-sm">
+  <div class="card-header bg-primary text-white">
+    <h5 class="mb-0">Chat des Techniciens</h5>
+  </div>
+  
+  <div class="chat-messages card-body" #scrollMe> 
+    
+    <div *ngIf="(messages$ | async) as messages; else loading">
+      <div *ngFor="let message of messages" 
+           class="message-bubble-wrapper"
+           [ngClass]="{'my-message': isMyMessage(message), 'other-message': !isMyMessage(message)}">
+        
+        <div class="message-bubble p-2 mb-2 rounded shadow-sm">
+          <strong class="d-block mb-1 text-sm text-info" *ngIf="!isMyMessage(message)">
+            {{ message.emetteur.prenom }} {{ message.emetteur.nom }}
+          </strong>
+          
+          <p class="mb-1">{{ message.contenu }}</p>
+          
+          <span class="message-time d-block text-end text-muted">
+            {{ message.timestamp | date:'shortTime' }}
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    <ng-template #loading>
+      <div class="text-center text-muted p-5">Chargement de l'historique...</div>
+    </ng-template>
+  </div>
+
+  <div class="card-footer bg-light">
+    <form (ngSubmit)="sendMessage()">
+      <div class="input-group">
+        <input 
+          type="text" 
+          class="form-control" 
+          placeholder="Écrire un message..."
+          [(ngModel)]="messageContent"
+          name="messageContent"
+          required
+        >
+        <button 
+          class="btn btn-primary" 
+          type="submit" 
+          [disabled]="!messageContent.trim() || !chatService.isConnected()"> Envoyer
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
